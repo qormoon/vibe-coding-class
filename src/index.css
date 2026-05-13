@@ -1,0 +1,299 @@
+@import url('https://fonts.googleapis.com/css2?family=Jua&display=swap');
+
+:root {
+  --primary-color: #FF9A9E;
+  --secondary-color: #FECFEF;
+  --background-start: #a18cd1;
+  --background-end: #fbc2eb;
+  --text-color: #333;
+  --white: #ffffff;
+  --shadow-sm: 0 4px 6px rgba(0, 0, 0, 0.1);
+  --shadow-md: 0 10px 15px rgba(0, 0, 0, 0.1);
+  --shadow-lg: 0 20px 25px rgba(0, 0, 0, 0.15);
+  --radius: 24px;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: 'Jua', sans-serif;
+  background: linear-gradient(135deg, var(--background-start) 0%, var(--background-end) 100%);
+  color: var(--text-color);
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 20px;
+}
+
+.app-container {
+  width: 100%;
+  max-width: 800px;
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.header {
+  text-align: center;
+  color: white;
+  text-shadow: 2px 2px 4px rgba(0,0,0,0.2);
+}
+
+.header h1 {
+  font-size: 3.5rem;
+  margin-bottom: 8px;
+  letter-spacing: 2px;
+}
+
+.header p {
+  font-size: 1.5rem;
+  opacity: 0.9;
+}
+
+.tab-container {
+  display: flex;
+  justify-content: center;
+  gap: 16px;
+  margin-bottom: 8px;
+}
+
+.tab-btn {
+  background: rgba(255, 255, 255, 0.4);
+  backdrop-filter: blur(10px);
+  border: 2px solid rgba(255, 255, 255, 0.5);
+  padding: 12px 32px;
+  border-radius: 30px;
+  font-family: 'Jua', sans-serif;
+  font-size: 1.4rem;
+  color: #fff;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  box-shadow: var(--shadow-sm);
+  text-shadow: 1px 1px 2px rgba(0,0,0,0.1);
+}
+
+.tab-btn:hover {
+  background: rgba(255, 255, 255, 0.6);
+  transform: translateY(-2px);
+}
+
+.tab-btn.active {
+  background: white;
+  color: var(--background-start);
+  border-color: white;
+  font-weight: bold;
+  text-shadow: none;
+  box-shadow: var(--shadow-md);
+}
+
+.card {
+  background: rgba(255, 255, 255, 0.95);
+  backdrop-filter: blur(20px);
+  border-radius: var(--radius);
+  padding: 40px;
+  box-shadow: var(--shadow-lg);
+  border: 1px solid rgba(255, 255, 255, 0.5);
+  animation: slideUp 0.5s ease-out;
+}
+
+@keyframes slideUp {
+  from { opacity: 0; transform: translateY(20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+h2, h3 {
+  text-align: center;
+  font-size: 2.2rem;
+  color: var(--background-start);
+  margin-bottom: 8px;
+}
+
+.subtitle {
+  text-align: center;
+  font-size: 1.2rem;
+  color: #666;
+  margin-bottom: 30px;
+}
+
+/* Interactive & Quiz Areas */
+.learn-interactive, .quiz-container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 30px;
+}
+
+.learn-input-area, .quiz-input-area {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 20px;
+}
+
+/* Fraction Inputs */
+.fraction-input {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  background: #f8f9fa;
+  padding: 20px;
+  border-radius: 16px;
+  box-shadow: inset 0 2px 4px rgba(0,0,0,0.05);
+}
+
+.fraction-input.large input {
+  font-size: 2.5rem;
+  width: 100px;
+  height: 70px;
+}
+
+.fraction-input input {
+  font-family: 'Jua', sans-serif;
+  font-size: 2rem;
+  width: 80px;
+  height: 60px;
+  text-align: center;
+  border: 2px solid #e2e8f0;
+  border-radius: 12px;
+  background: white;
+  color: var(--background-start);
+  transition: all 0.2s ease;
+  outline: none;
+}
+
+.fraction-input input:focus {
+  border-color: var(--background-start);
+  box-shadow: 0 0 0 4px rgba(161, 140, 209, 0.2);
+}
+
+.fraction-line {
+  width: 120%;
+  height: 4px;
+  background-color: var(--text-color);
+  border-radius: 2px;
+}
+
+/* Chart Styles */
+.chart-display-area, .quiz-chart-wrapper {
+  width: 250px;
+  height: 250px;
+  filter: drop-shadow(0 10px 15px rgba(0,0,0,0.1));
+  transition: transform 0.3s ease;
+}
+
+.chart-display-area:hover, .quiz-chart-wrapper:hover {
+  transform: scale(1.05);
+}
+
+.pie-chart {
+  width: 100%;
+  height: 100%;
+}
+
+.pie-chart path {
+  transition: all 0.5s ease-in-out;
+}
+
+.pie-chart path:hover {
+  opacity: 0.8;
+  cursor: pointer;
+}
+
+.pie-chart-placeholder {
+  width: 250px;
+  height: 250px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  background: #f8f9fa;
+  border-radius: 50%;
+  font-size: 1.2rem;
+  color: #888;
+  padding: 20px;
+  border: 2px dashed #ccc;
+}
+
+/* Buttons */
+.check-btn, .next-btn {
+  font-family: 'Jua', sans-serif;
+  font-size: 1.5rem;
+  padding: 12px 32px;
+  border: none;
+  border-radius: 30px;
+  cursor: pointer;
+  color: white;
+  transition: all 0.3s ease;
+  box-shadow: var(--shadow-md);
+}
+
+.check-btn {
+  background: linear-gradient(135deg, #43e97b 0%, #38f9d7 100%);
+}
+
+.check-btn:hover {
+  transform: translateY(-3px);
+  box-shadow: var(--shadow-lg);
+  background: linear-gradient(135deg, #38f9d7 0%, #43e97b 100%);
+}
+
+.next-btn {
+  background: linear-gradient(135deg, #f6d365 0%, #fda085 100%);
+  margin-top: 15px;
+}
+
+.next-btn:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-lg);
+}
+
+/* Feedback */
+.feedback {
+  width: 100%;
+  text-align: center;
+  padding: 20px;
+  border-radius: 16px;
+  font-size: 1.5rem;
+  animation: popIn 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+@keyframes popIn {
+  0% { opacity: 0; transform: scale(0.8); }
+  100% { opacity: 1; transform: scale(1); }
+}
+
+.feedback.correct {
+  background: rgba(67, 233, 123, 0.1);
+  color: #2b9a51;
+  border: 2px solid #43e97b;
+}
+
+.feedback.incorrect {
+  background: rgba(255, 154, 158, 0.1);
+  color: #d14248;
+  border: 2px solid #ff9a9e;
+}
+
+/* Remove default arrows for number input */
+input[type=number]::-webkit-inner-spin-button, 
+input[type=number]::-webkit-outer-spin-button { 
+  -webkit-appearance: none; 
+  margin: 0; 
+}
+
+/* Responsive */
+@media (max-width: 600px) {
+  .header h1 { font-size: 2.5rem; }
+  .card { padding: 20px; }
+  .tab-btn { padding: 8px 20px; font-size: 1.2rem; }
+  .chart-display-area, .quiz-chart-wrapper { width: 200px; height: 200px; }
+}
